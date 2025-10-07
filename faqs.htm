@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - CareerGuide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #00b894;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --gray-600: #666;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #00a085;
+            transform: translateY(-2px);
+        }
+
+        /* Header Styles (same as index.html) */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-nav-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-primary:hover {
+            background-color: #00a085;
+        }
+
+        .btn-nav-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-secondary:hover {
+            background-color: rgba(0, 184, 148, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+
+
+       
+       
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* FAQ Section */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* FAQ Categories */
+        .faq-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .category-btn {
+            padding: 1rem;
+            background: var(--white);
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Accordion Styles */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--white);
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--light-bg);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--light-bg);
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Quick Contact */
+        .quick-contact {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .quick-contact h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+        }
+
+ .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .faq-categories { grid-template-columns: 1fr; }
+            .contact-options { flex-direction: column; gap: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 15px; }
+            .hero { padding: 2rem 0; }
+            .section { padding: 2rem 0; }
+        }
+    </style>
+</head>
+<body>
+   <!-- Header -->
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🧭</span>
+                <span>CareerGuide</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.htm">Home</a></li>
+                <li><a href="about.htm" >About Us</a></li>
+                <li><a href="services.htm">Services</a></li>
+                <li><a href="career-explorer.htm">Career Explorer</a></li>
+                <li><a href="assessment.htm">Assessment</a></li>
+                <li><a href="resources.htm">Resources</a></li>
+                
+                <li><a href="testimonials.htm">Success Stories</a></li>
+                <li><a href="faqs.htm" class="active">FAQs</a></li>
+                <li><a href="contact.htm">Contact</a></li>
+            </ul>
+        </header>
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>❓ Frequently Asked Questions</h1>
+            <p>Find answers to common questions about career counseling, our services, and how we can help you achieve your professional goals</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <h2>Common Questions About Career Guidance</h2>
+            
+            <!-- FAQ Container -->
+            <div class="faq-container">
+                <!-- General Questions -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What is career counseling and how can it help me?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Career counseling is a professional service that helps individuals understand their strengths, interests, and values to make informed career decisions. Our counselors use scientific assessments, one-on-one discussions, and expert guidance to help you discover suitable career paths, plan your education, develop necessary skills, and navigate career transitions successfully.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        At what age should I start career counseling?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Career counseling can benefit individuals at any stage of life. We recommend starting as early as Class 8-9 for stream selection guidance. However, it's equally valuable for college students choosing specializations, fresh graduates entering the job market, or working professionals considering career changes. It's never too early or too late to seek career guidance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How long does a typical counseling session last?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our standard counseling sessions last 60-90 minutes. For career assessments, the session may extend to 2 hours to ensure comprehensive evaluation. Follow-up sessions typically last 45-60 minutes. We believe in providing sufficient time to understand your concerns and provide detailed guidance without rushing the process.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Do you offer online counseling sessions?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! We offer both online and offline counseling sessions. Our online sessions are conducted via secure video calls and are equally effective as in-person meetings. Online counseling is perfect for students and professionals who prefer convenience or are located outside our service cities. All our counselors are equipped to provide high-quality guidance through digital platforms.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What is the cost of career counseling services?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our pricing varies based on the service type and duration. Career assessment sessions start from ₹1,500, one-on-one counseling sessions from ₹2,000, and comprehensive career planning packages from ₹5,000. We also offer free initial consultations to understand your needs. Contact us for detailed pricing information tailored to your specific requirements.</p>
+                    </div>
+                </div>
+
+                <!-- Stream Selection Questions -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        I'm confused about choosing between Science, Commerce, and Arts. How can you help?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our stream selection counseling includes comprehensive aptitude testing, interest assessment, and personality evaluation. We analyze your academic performance, natural inclinations, and career aspirations to recommend the most suitable stream. Our counselors like Prof. Sunita Shah and Dr. Ashish Pandya have guided thousands of students in making this crucial decision with 95% satisfaction rate.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What if I want to change my stream after Class 11?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Stream changes are possible but require careful planning. We help evaluate the feasibility, discuss bridge courses if needed, and plan the transition smoothly. Our counselors provide detailed guidance on subject requirements, admission procedures, and timeline management to ensure minimal academic disruption while making the change.</p>
+                    </div>
+                </div>
+
+                <!-- Career Change Questions -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        I'm unhappy in my current job. Can career counseling help with career change?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! Career transition counseling is one of our specialties. We help identify why your current role isn't fulfilling, explore alternative career paths that align with your interests and skills, create transition strategies, and provide guidance on skill development, networking, and job search techniques. Many of our clients have successfully transitioned to more satisfying careers.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do you help with competitive exam preparation strategy?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our competitive exam counselors like Adv. Rakesh Mehta (UPSC), Dr. Swati Pandya (NEET), and Er. Abhijit Shah (JEE) provide personalized preparation strategies. This includes exam analysis, study timeline creation, subject-wise preparation plans, mock test strategies, stress management techniques, and guidance on coaching institute selection. We focus on both preparation strategy and mental conditioning for success.</p>
+                    </div>
+                </div>
+
+                <!-- Services Questions -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What's included in your resume building service?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our resume building service includes professional resume writing, ATS optimization, content structuring, format selection, keyword optimization, and multiple revisions. Experts like Hitesh Prajapati and Seema Thakkar ensure your resume stands out to recruiters. We also provide LinkedIn profile optimization and cover letter writing as part of comprehensive packages.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Do you provide job placement assistance?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we offer job placement support through our network of partner companies. Our placement specialists like Vishal Thakkar and Shweta Desai help with job search strategies, interview preparation, company research, and connecting you with relevant opportunities. While we cannot guarantee placements, our guidance significantly improves your success rate.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Can you help with overseas education planning?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our overseas education counselors like Riddhi Sharma, Harsh Patel, and Diya Choksi provide comprehensive guidance for studying abroad. This includes university selection, course guidance, application support, SOP writing, visa assistance, scholarship guidance, and pre-departure orientation. We have partnerships with universities worldwide and maintain high success rates in admissions.</p>
+                    </div>
+                </div>
+
+                <!-- Technical Questions -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do I book a counseling session?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Booking is easy! Visit our 'Book Session' page, select your preferred service, choose a counselor from your city, pick a convenient time slot, and make the payment. You'll receive confirmation via email and SMS. For urgent consultations, you can also call us directly at +91 98765 43210.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What cities do you serve?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We provide career counseling services in five major Gujarat cities: Surat, Vadodara, Ahmedabad, Gandhinagar, and Rajkot. Each city has experienced counselors available for in-person sessions. Additionally, we offer online counseling services for clients across India and internationally.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What should I bring to my counseling session?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Please bring your academic transcripts, any previous assessment reports, a copy of your resume (if applicable), and a list of questions or concerns you'd like to discuss. For students, bring report cards from the last 2 years. Having a clear idea of your interests, challenges, and goals will help make the session more productive.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How soon can I expect to see results from career counseling?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Results vary based on individual circumstances and goals. Many clients gain clarity and direction immediately after the first session. For career transitions or skill development, you may see progress within 3-6 months. Academic decisions like stream selection show results in the following academic year. Long-term career planning benefits are realized over 1-2 years of consistent effort.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Contact -->
+            <div class="quick-contact">
+                <h3>Still Have Questions?</h3>
+                <p>Our counselors are here to help you with any additional questions about career guidance.</p>
+                <div class="contact-options">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>info@careerguide.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>💬</span>
+                        <span>Live Chat Available</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="book.htm" class="btn">Book Free Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>CareerGuide</h4>
+                    <p>Empowering futures through personalized career guidance and professional development.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📧 info@careerguide.com</p>
+                        <p>📞 +91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="book.html">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Our Services</h4>
+                    <ul style="list-style: none;">
+                        <li>Career Counseling</li>
+                        <li>Resume Building</li>
+                        <li>Interview Preparation</li>
+                        <li>Skill Assessment</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Cities We Serve</h4>
+                    <ul style="list-style: none;">
+                        <li>Surat</li>
+                        <li>Vadodara</li>
+                        <li>Ahmedabad</li>
+                        <li>Gandhinagar</li>
+                        <li>Rajkot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareerGuide. All rights reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleFAQ(button) {
+            const faqItem = button.parentElement;
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-answer').classList.remove('active');
+                    item.querySelector('.faq-icon').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            faqItem.classList.toggle('active');
+            answer.classList.toggle('active');
+            icon.textContent = faqItem.classList.contains('active') ? '×' : '+';
+        }
+    </script>
+</body>
+</html>

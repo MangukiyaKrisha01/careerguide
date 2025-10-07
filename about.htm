@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CareerGuide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reusing your existing CSS with additions for the About page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #00b894;
+            --light-bg: #f1f1f1;
+            --white: #ffffff;
+            --gray-600: #666;
+            --gray-800: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Header Styles (same as index.html) */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-nav-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-primary:hover {
+            background-color: #00a085;
+        }
+
+        .btn-nav-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-secondary:hover {
+            background-color: rgba(0, 184, 148, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* About Page Specific Styles */
+        .about-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(0, 184, 148, 0.9)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .mission-vision {
+            display: flex;
+            gap: 2rem;
+            margin: 3rem auto;
+            max-width: 1000px;
+        }
+
+        .mission, .vision {
+            flex: 1;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .mission {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .vision {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .mission h2, .vision h2 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .mission h2::after, .vision h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--white);
+        }
+
+        .team-section {
+            padding: 4rem 0;
+            background-color: var(--light-bg);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+
+
+ 
+
+
+        .team-card:hover .team-img img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-info p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .history-section {
+            padding: 4rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--white);
+            border: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 4rem 0;
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transition: var(--transition);
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu a {
+                padding: 0.8rem 0;
+                font-size: 1.1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-actions-mobile {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 2rem;
+                width: 80%;
+            }
+            
+            .btn-nav {
+                width: 100%;
+                text-align: center;
+                padding: 0.8rem;
+            }
+
+            .mission-vision {
+                flex-direction: column;
+            }
+
+            .timeline::before {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-hero {
+                padding: 4rem 0;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+    
+
+
+
+
+
+.team-slider-container {
+  position: relative;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 3rem auto 0;
+}
+
+.team-slider {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.team-card {
+  min-width: 100%;
+  box-sizing: border-box;
+  background: var(--white);
+  box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out;
+}
+
+
+  .team-img {
+  height: 250px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  background-color: #f5f5f5; /* Optional: Add a light background */
+}
+  
+
+
+.team-img img {
+  width: auto; /* Let the image determine its width */
+  height: 100%; /* Fill the container height */
+  max-width: 100%; /* Ensure it doesn't overflow */
+  object-fit: contain; /* Keep entire image visible */
+  transition: var(--transition);
+}      
+
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--white);
+  color: var(--primary-color);
+  border: none;
+  font-size: 2rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50%;
+  box-shadow: var(--box-shadow);
+  transition: background-color 0.3s;
+}
+
+.slider-btn:hover {
+  background-color: var(--light-bg);
+}
+
+.slider-btn.prev {
+  left: 10px;
+}
+
+.slider-btn.next {
+  right: 10px;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="navbar">
+            <a href="index.htm" class="logo">
+                <span class="logo-icon">🧭</span>
+                <span>CareerGuide</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.htm">Home</a></li>
+                <li><a href="about.htm" class="active">About Us</a></li>
+                <li><a href="services.htm">Services</a></li>
+                <li><a href="career-explorer.htm">Career Explorer</a></li>
+                <li><a href="assessment.htm">Assessment</a></li>
+                <li><a href="resources.htm">Resources</a></li>
+                
+                <li><a href="testimonials.htm">Success Stories</a></li>
+                <li><a href="faqs.htm">FAQs</a></li>
+                <li><a href="contact.htm">Contact</a></li>
+            </ul>
+        </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About CareerGuide</h1>
+            <p>Empowering individuals across Gujarat to discover their true potential and build fulfilling careers through expert guidance and personalized support.</p>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="section">
+        <div class="container">
+            <div class="mission-vision">
+                <div class="mission">
+                    <h2>Our Mission</h2>
+                    <p>To provide accessible, personalized career guidance that helps individuals make informed decisions about their professional futures, bridging the gap between education and employment.</p>
+                </div>
+                <div class="vision">
+                    <h2>Our Vision</h2>
+                    <p>To become Gujarat's most trusted career guidance platform, transforming lives by helping people discover and pursue careers that align with their skills, values, and aspirations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="history-section section-bg">
+        <div class="container">
+            <div class="text-center">
+                <center>
+                
+                <h2>Our Journey</h2>
+                <p>From humble beginnings to becoming Gujarat's leading career guidance platform</p>
+                </center> </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2015</div>
+                        <h3>Founded in Surat</h3>
+                        <p>Started as a small career counseling center with just 2 counselors helping local students.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2017</div>
+                        <h3>Expanded to Ahmedabad</h3>
+                        <p>Opened our second center in Ahmedabad, serving over 500 clients in the first year.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2019</div>
+                        <h3>Launched Online Platform</h3>
+                        <p>Developed our digital platform to reach students across Gujarat with virtual counseling.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2021</div>
+                        <h3>50+ Counselors Network</h3>
+                        <p>Grew our team to include specialists in various industries and career paths.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2023</div>
+                        <h3>5000+ Success Stories</h3>
+                        <p>Celebrated helping over 5000 individuals find their ideal career paths.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team -->
+<section class="team-section">
+  <div class="container">
+    <div class="text-center">
+      <center>
+      <h2>Meet Our Team</h2>
+      <p>The passionate professionals guiding your career journey</p></center>
+    </div>
+
+    <div class="team-slider-container">
+      <div class="team-slider" id="teamSlider">
+        <!-- Team Member 1 -->
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.vf6tqF3ZfAAvJsEqI5-ubgHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dr. Kesar Patel">
+          </div>
+          <div class="team-info">
+            <h3>Dr. Kesar Patel</h3>
+            <p>Founder & CEO</p>
+            <p>PhD in Career Psychology with 15+ years experience</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://i.pinimg.com/originals/77/71/68/7771683223d86b237a3304d6f32828b9.jpg" alt="Priya Sharma">
+
+
+          </div>
+          <div class="team-info">
+            <h3>Priya Sharma</h3>
+            <p>Director of Counseling</p>
+            <p>Career Development Specialist</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500" alt="Amit Joshi">
+          </div>
+          <div class="team-info">
+            <h3>Amit Joshi</h3>
+            <p>Head of Digital Platform</p>
+            <p>Technology & Career Assessment Expert</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation buttons -->
+      <button class="slider-btn prev" onclick="moveSlide(-1)">‹</button>
+      <button class="slider-btn next" onclick="moveSlide(1)">›</button>
+    </div>
+  </div>
+</section>
+
+
+    
+    <!-- Our Values -->
+    <section class="values-section">
+        <div class="container">
+            <div class="text-center">
+                <center>
+                <h2>Our Core Values</h2>
+                <p>The principles that guide everything we do</p></center>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🧠</div>
+                    <h3>Expertise</h3>
+                    <p>Our counselors are highly qualified professionals with industry experience.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>Empathy</h3>
+                    <p>We listen first, understanding your unique situation before advising.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Integrity</h3>
+                    <p>Honest, transparent advice you can trust.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🚀</div>
+                    <h3>Innovation</h3>
+                    <p>Continually improving our methods with the latest research.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <h3>Accessibility</h3>
+                    <p>Quality career guidance for everyone, regardless of background.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br><br>
+
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>CareerGuide</h4>
+                    <p>Empowering futures through personalized career guidance and professional development.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📧 info@careerguide.com</p>
+                        <p>📞 +91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.htm">About Us</a></li>
+                        <li><a href="services.htm">Services</a></li>
+                        <li><a href="resources.htm">Resources</a></li>
+                        <li><a href="book.htm">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Our Services</h4>
+                    <ul style="list-style: none;">
+                        <li>Career Counseling</li>
+                        <li>Resume Building</li>
+                        <li>Interview Preparation</li>
+                        <li>Skill Assessment</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Cities We Serve</h4>
+                    <ul style="list-style: none;">
+                        <li>Surat</li>
+                        <li>Vadodara</li>
+                        <li>Ahmedabad</li>
+                        <li>Gandhinagar</li>
+                        <li>Rajkot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareerGuide. All rights reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            
+            // Create mobile action buttons if they don't exist
+            if (!document.querySelector('.nav-actions-mobile')) {
+                const navMenu = document.querySelector('.nav-menu');
+                const actionsDiv = document.createElement('div');
+                actionsDiv.className = 'nav-actions-mobile';
+                actionsDiv.innerHTML = `
+                    <a href="login.html" class="btn-nav btn-nav-secondary">Login</a>
+                    <a href="book.html" class="btn-nav btn-nav-primary">Book Session</a>
+                `;
+                navMenu.appendChild(actionsDiv);
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.nav-menu').classList.remove('active');
+                }
+            });
+        });
+    </script>
+    <script>
+  let currentSlide = 0;
+  const slider = document.getElementById('teamSlider');
+  const totalSlides = slider.children.length;
+
+  function moveSlide(direction) {
+    currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+    slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+  }
+</script>
+
+
+    <!-- Font Awesome for social icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

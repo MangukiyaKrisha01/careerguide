@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGuide - Empowering Futures</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #00b894;
+            --light-bg: #f1f1f1;
+            --white: #ffffff;
+            --gray-600: #666;
+            --gray-800: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #00a085;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* Header Styles (same as index.html) */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-nav-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-primary:hover {
+            background-color: #00a085;
+        }
+
+        .btn-nav-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-secondary:hover {
+            background-color: rgba(0, 184, 148, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Hero Sections */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--gray-600);
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-bg {
+            background-color: var(--light-bg);
+        }
+
+        .section-dark {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .section-secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--gray-600);
+            margin: 0;
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--gray-600);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .testimonial-role {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer a 
+        {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Service Cards Special Styling */
+        .service-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 184, 148, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transition: var(--transition);
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu a {
+                padding: 0.8rem 0;
+                font-size: 1.1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-actions-mobile {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 2rem;
+                width: 80%;
+            }
+            
+            .btn-nav {
+                width: 100%;
+                text-align: center;
+                padding: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="navbar">
+            <a href="index.htm" class="logo">
+                <span class="logo-icon">🧭</span>
+                <span>CareerGuide</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.htm" class="active">Home</a></li>
+                <li><a href="about.htm">About Us</a></li>
+                <li><a href="services.htm">Services</a></li>
+                <li><a href="career-explorer.htm">Career Explorer</a></li>
+                <li><a href="assessment.htm">Assessment</a></li>
+                <li><a href="resources.htm">Resources</a></li>
+                
+                <li><a href="testimonials.htm">Success Stories</a></li>
+                <li><a href="faqs.htm">FAQs</a></li>
+                <li><a href="contact.htm">Contact</a></li>
+                <li><a href="logout.php">Log in</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                
+ </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Empowering Futures</h1>
+            <p>Discover your potential with personalized career guidance from expert counselors across Gujarat</p>
+            <a href="book.htm" class="btn btn-primary">Book Your Session Now</a>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="text-center">
+                <h2>Our Core Services</h2>
+                <p>We offer comprehensive career guidance services to help you achieve your professional goals</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card service-card text-center">
+                    <div class="card-icon">🎯</div>
+                    <h3>Career Counseling</h3>
+                    <p>Personalized guidance to help you make informed career decisions</p>
+                </div>
+                
+                <div class="card service-card text-center">
+                    <div class="card-icon">📄</div>
+                    <h3>Resume Building</h3>
+                    <p>Professional resume creation and optimization services</p>
+                </div>
+                
+                <div class="card service-card text-center">
+                    <div class="card-icon">💼</div>
+                    <h3>Interview Preparation</h3>
+                    <p>Comprehensive training to ace your job interviews</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 2rem;">
+                <a href="services.htm" class="btn btn-secondary">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="section">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Success Stories</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Expert Counselors</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5</h3>
+                    <p>Cities Covered</p>
+                </div>
+                <div class="stat-item">
+                    <h3>95%</h3>
+                    <p>Satisfaction Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="text-center">
+                <h2>What Our Clients Say</h2>
+                <p>Real stories from people who transformed their careers with us</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-content">
+                        "CareerGuide helped me transition from teaching to tech. The guidance was invaluable!"
+                    </div>
+                    <div class="testimonial-author">Priya Sharma</div>
+                    <div class="testimonial-role">Software Engineer</div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-content">
+                        "The career assessment helped me discover my true passion. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">Rahul Patel</div>
+                    <div class="testimonial-role">Marketing Manager</div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-content">
+                        "Professional, knowledgeable counselors who really care about your success."
+                    </div>
+                    <div class="testimonial-author">Ananya Joshi</div>
+                    <div class="testimonial-role">Data Analyst</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section section-secondary">
+        <div class="container text-center">
+            <h2>Ready to Transform Your Career?</h2>
+            <p>Join thousands of professionals who have found their dream careers with our guidance</p>
+            <div style="margin-top: 2rem;">
+                <a href="book.htm" class="btn" style="background: white; color: #00b894; margin-right: 1rem;">Book Consultation</a>
+                <a href="assessment.htm" class="btn" style="border: 2px solid white; background: transparent; color: white;">Take Assessment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>CareerGuide</h4>
+                    <p>Empowering futures through personalized career guidance and professional development.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📧 info@careerguide.com</p>
+                        <p>📞 +91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.htm">About Us</a></li>
+                        <li><a href="services.htm">Services</a></li>
+                        <li><a href="resources.htm">Resources</a></li>
+                        <li><a href="book.htm">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Our Services</h4>
+                    <ul style="list-style: none;">
+                        <li>Career Counseling</li>
+                        <li>Resume Building</li>
+                        <li>Interview Preparation</li>
+                        <li>Skill Assessment</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Cities We Serve</h4>
+                    <ul style="list-style: none;">
+                        <li>Surat</li>
+                        <li>Vadodara</li>
+                        <li>Ahmedabad</li>
+                        <li>Gandhinagar</li>
+                        <li>Rajkot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareerGuide. All rights reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+   
+</body>
+</html>

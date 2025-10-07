@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - CareerGuide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #00b894;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --gray-600: #666;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --error-color: #e74c3c;
+            --success-color: #27ae60;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #00a085;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Header Styles */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-bg {
+            background-color: var(--light-bg);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Contact Info Cards */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .contact-form h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.1);
+        }
+
+        .form-group input.error,
+        .form-group select.error,
+        .form-group textarea.error {
+            border-color: var(--error-color);
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .form-group input.success,
+        .form-group select.success,
+        .form-group textarea.success {
+            border-color: var(--success-color);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Error Messages */
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: var(--success-color);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* General Error Alert */
+        .alert-error {
+            background: #fee;
+            border: 1px solid var(--error-color);
+            color: var(--error-color);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-error.show {
+            display: block;
+        }
+
+        /* Office Locations */
+        .office-locations {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+        }
+
+        .office-locations h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .office-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .office-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .office-item p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .contact-section { grid-template-columns: 1fr; }
+            .contact-info { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 15px; }
+            .hero { padding: 2rem 0; }
+            .section { padding: 2rem 0; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="navbar">
+            <a href="index.htm" class="logo">
+                <span class="logo-icon">🧭</span>
+                <span>CareerGuide</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.htm">Home</a></li>
+                <li><a href="about.htm" >About Us</a></li>
+                <li><a href="services.htm">Services</a></li>
+                <li><a href="career-explorer.htm">Career Explorer</a></li>
+                <li><a href="assessment.htm">Assessment</a></li>
+                <li><a href="resources.htm">Resources</a></li>
+                <li><a href="testimonials.htm">Success Stories</a></li>
+                <li><a href="faqs.htm">FAQs</a></li>
+                <li><a href="contact.htm" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>📞 Contact Us</h1>
+            <p>Get in touch with our career counseling experts. We're here to help you navigate your professional journey and achieve your career goals</p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone Support</h3>
+                    <p><strong>+91 98765 43210</strong></p>
+                    <p>Mon-Sat: 9:00 AM - 7:00 PM</p>
+                    <p>Sunday: 10:00 AM - 5:00 PM</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email Support</h3>
+                    <p><strong>info@careerguide.com</strong></p>
+                    <p>We respond within 24 hours</p>
+                    <p>For urgent queries: priority@careerguide.com</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>Live Chat</h3>
+                    <p><strong>Available on Website</strong></p>
+                    <p>Instant responses during business hours</p>
+                    <p>Mon-Sat: 9:00 AM - 6:00 PM</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Head Office</h3>
+                    <p><strong>Surat, Gujarat</strong></p>
+                    <p>301, Business Hub, Ring Road</p>
+                    <p>Surat - 395002</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Office Locations -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="contact-section">
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    
+                    <div class="alert-error" id="generalError">
+                        <strong>Please fix the following errors:</strong>
+                        <ul id="errorList"></ul>
+                    </div>
+
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                            <div class="error-message" id="nameError">Name must contain only alphabets and spaces</div>
+                            <div class="success-message" id="nameSuccess">✓ Valid name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="error-message" id="emailError">Please enter a valid email address with @ and .</div>
+                            <div class="success-message" id="emailSuccess">✓ Valid email</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                            <div class="error-message" id="phoneError">Phone number must contain exactly 10 digits</div>
+                            <div class="success-message" id="phoneSuccess">✓ Valid phone number</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <select id="city" name="city">
+                                <option value="">Select City</option>
+                                <option value="surat">Surat</option>
+                                <option value="vadodara">Vadodara</option>
+                                <option value="ahmedabad">Ahmedabad</option>
+                                <option value="gandhinagar">Gandhinagar</option>
+                                <option value="rajkot">Rajkot</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Interest</label>
+                            <select id="service" name="service">
+                                <option value="">Select Service</option>
+                                <option value="career-assessment">Career Assessment</option>
+                                <option value="counseling">One-on-One Counseling</option>
+                                <option value="stream-selection">Stream Selection</option>
+                                <option value="skill-development">Skill Development</option>
+                                <option value="resume-building">Resume Building</option>
+                                <option value="interview-prep">Interview Preparation</option>
+                                <option value="competitive-exams">Competitive Exams</option>
+                                <option value="overseas-education">Overseas Education</option>
+                                <option value="certifications">Certifications</option>
+                                <option value="job-placement">Job Placement</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your career goals, current situation, or any specific questions you have..." required></textarea>
+                            <div class="error-message" id="messageError">Message is required</div>
+                            <div class="success-message" id="messageSuccess">✓ Valid message</div>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;" id="submitBtn">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Office Locations -->
+                <div class="office-locations">
+                    <h3>Our Office Locations</h3>
+                    <div class="office-list">
+                        <div class="office-item">
+                            <h4>🏢 Surat Office</h4>
+                            <p><strong>Address:</strong> 301, Business Hub, Ring Road, Surat - 395002</p>
+                            <p><strong>Phone:</strong> +91 98765 43210</p>
+                            <p><strong>Services:</strong> All career counseling services</p>
+                        </div>
+
+                        <div class="office-item">
+                            <h4>🏢 Ahmedabad Office</h4>
+                            <p><strong>Address:</strong> 205, Tech Tower, SG Highway, Ahmedabad - 380015</p>
+                            <p><strong>Phone:</strong> +91 98765 43211</p>
+                            <p><strong>Services:</strong> Career counseling, Tech certifications</p>
+                        </div>
+
+                        <div class="office-item">
+                            <h4>🏢 Vadodara Office</h4>
+                            <p><strong>Address:</strong> Floor 2, Professional Complex, RC Dutt Road, Vadodara - 390007</p>
+                            <p><strong>Phone:</strong> +91 98765 43212</p>
+                            <p><strong>Services:</strong> Academic guidance, Career counseling</p>
+                        </div>
+
+                        <div class="office-item">
+                            <h4>🏢 Gandhinagar Office</h4>
+                            <p><strong>Address:</strong> 401, Capital Square, Sector 11, Gandhinagar - 382011</p>
+                            <p><strong>Phone:</strong> +91 98765 43213</p>
+                            <p><strong>Services:</strong> Government job prep, Career guidance</p>
+                        </div>
+
+                        <div class="office-item">
+                            <h4>🏢 Rajkot Office</h4>
+                            <p><strong>Address:</strong> Ground Floor, Education Hub, University Road, Rajkot - 360005</p>
+                            <p><strong>Phone:</strong> +91 98765 43214</p>
+                            <p><strong>Services:</strong> Student counseling, Career planning</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>CareerGuide</h4>
+                    <p>Empowering futures through personalized career guidance and professional development.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📧 info@careerguide.com</p>
+                        <p>📞 +91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.htm">About Us</a></li>
+                        <li><a href="services.htm">Services</a></li>
+                        <li><a href="resources.htm">Resources</a></li>
+                        <li><a href="book.htm">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Our Services</h4>
+                    <ul style="list-style: none;">
+                        <li>Career Counseling</li>
+                        <li>Resume Building</li>
+                        <li>Interview Preparation</li>
+                        <li>Skill Assessment</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Cities We Serve</h4>
+                    <ul style="list-style: none;">
+                        <li>Surat</li>
+                        <li>Vadodara</li>
+                        <li>Ahmedabad</li>
+                        <li>Gandhinagar</li>
+                        <li>Rajkot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareerGuide. All rights reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Validation functions
+        function validateName(name) {
+            const nameRegex = /^[a-zA-Z\s]+$/;
+            return nameRegex.test(name.trim()) && name.trim().length > 0;
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            if (!phone || phone.trim() === '') return true; // Phone is optional
+            const phoneRegex = /^\d{10}$/;
+            return phoneRegex.test(phone.replace(/\s/g, ''));
+        }
+
+        function validateMessage(message) {
+            return message.trim().length > 0;
+        }
+
+        function showFieldError(fieldId, errorId, successId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(errorId);
+            const successElement = document.getElementById(successId);
+            
+            field.classList.add('error');
+            field.classList.remove('success');
+            errorElement.classList.add('show');
+            if (successElement) successElement.classList.remove('show');
+        }
+
+        function showFieldSuccess(fieldId, errorId, successId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(errorId);
+            const successElement = document.getElementById(successId);
+            
+            field.classList.remove('error');
+            field.classList.add('success');
+            errorElement.classList.remove('show');
+            if (successElement) successElement.classList.add('show');
+        }
+
+        function clearFieldValidation(fieldId, errorId, successId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(errorId);
+            const successElement = document.getElementById(successId);
+            
+            field.classList.remove('error', 'success');
+            errorElement.classList.remove('show');
+            if (successElement) successElement.classList.remove('show');
+        }
+
+        // Real-time validation
+        document.getElementById('name').addEventListener('input', function() {
+            const value = this.value;
+            if (value.length === 0) {
+                clearFieldValidation('name', 'nameError', 'nameSuccess');
+            } else if (validateName(value)) {
+                showFieldSuccess('name', 'nameError', 'nameSuccess');
+            } else {
+                showFieldError('name', 'nameError', 'nameSuccess');
+            }
+        });
+
+        document.getElementById('email').addEventListener('input', function() {
+            const value = this.value;
+            if (value.length === 0) {
+                clearFieldValidation('email', 'emailError', 'emailSuccess');
+            } else if (validateEmail(value)) {
+                showFieldSuccess('email', 'emailError', 'emailSuccess');
+            } else {
+                showFieldError('email', 'emailError', 'emailSuccess');
+            }
+        });
+
+        document.getElementById('phone').addEventListener('input', function() {
+            const value = this.value;
+            if (value.length === 0) {
+                clearFieldValidation('phone', 'phoneError', 'phoneSuccess');
+            } else if (validatePhone(value)) {
+                showFieldSuccess('phone', 'phoneError', 'phoneSuccess');
+            } else {
+                showFieldError('phone', 'phoneError', 'phoneSuccess');
+            }
+        });
+
+        document.getElementById('message').addEventListener('input', function() {
+            const value = this.value;
+            if (value.length === 0) {
+                clearFieldValidation('message', 'messageError', 'messageSuccess');
+            } else if (validateMessage(value)) {
+                showFieldSuccess('message', 'messageError', 'messageSuccess');
+            } else {
+                showFieldError('message', 'messageError', 'messageSuccess');
+            }
+        });
+
+        // Form submission validation
+        function validateForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            const errors = [];
+            let isValid = true;
+
+            // Validate name
+            if (!name.trim()) {
+                errors.push('Full name is required');
+                showFieldError('name', 'nameError', 'nameSuccess');
+                isValid = false;
+            } else if (!validateName(name)) {
+                errors.push('Name must contain only alphabets and spaces');
+                showFieldError('name', 'nameError', 'nameSuccess');
+                isValid = false;
+            } else {
+                showFieldSuccess('name', 'nameError', 'nameSuccess');
+            }
+
+            // Validate email
+            if (!email.trim()) {
+                errors.push('Email address is required');
+                showFieldError('email', 'emailError', 'emailSuccess');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                errors.push('Please enter a valid email address');
+                showFieldError('email', 'emailError', 'emailSuccess');
+                isValid = false;
+            } else {
+                showFieldSuccess('email', 'emailError', 'emailSuccess');
+            }
+
+            // Validate phone (optional but if provided must be valid)
+            if (phone.trim() && !validatePhone(phone)) {
+                errors.push('Phone number must contain exactly 10 digits');
+                showFieldError('phone', 'phoneError', 'phoneSuccess');
+                isValid = false;
+            } else if (phone.trim()) {
+                showFieldSuccess('phone', 'phoneError', 'phoneSuccess');
+            }
+
+            // Validate message
+            if (!message.trim()) {
+                errors.push('Message is required');
+                showFieldError('message', 'messageError', 'messageSuccess');
+                isValid = false;
+            } else {
+                showFieldSuccess('message', 'messageError', 'messageSuccess');
+            }
+
+            // Show general error message if validation fails
+            const generalError = document.getElementById('generalError');
+            const errorList = document.getElementById('errorList');
+            
+            if (!isValid) {
+                errorList.innerHTML = errors.map(error => `<li>${error}</li>`).join('');
+                generalError.classList.add('show');
+                // Scroll to top of form to show errors
+                document.querySelector('.contact-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                generalError.classList.remove('show');
+            }
+
+            return isValid;
+        }
+
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                // Disable submit button
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    alert('Message sent successfully! We will get back to you within 24 hours.');
+                    // Reset form
+                    document.getElementById('contactForm').reset();
+                    // Clear all validation states
+                    document.querySelectorAll('.form-group input, .form-group textarea, .form-group select').forEach(field => {
+                        field.classList.remove('error', 'success');
+                    });
+                    document.querySelectorAll('.error-message, .success-message').forEach(msg => {
+                        msg.classList.remove('show');
+                    });
+                    document.getElementById('generalError').classList.remove('show');
+                    
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

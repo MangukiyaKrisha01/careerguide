@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Resources - CareerGuide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #00b894;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --gray-600: #666;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #00a085;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Header Styles (same as index.html) */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-nav-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-primary:hover {
+            background-color: #00a085;
+        }
+
+        .btn-nav-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-secondary:hover {
+            background-color: rgba(0, 184, 148, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+
+       
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-bg {
+            background-color: var(--light-bg);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Resource Cards */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .resource-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card p {
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .resource-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-link-card {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .quick-link-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .quick-link-card a:hover {
+            color: var(--secondary-color);
+        }
+
+       .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+
+        /* External Link Icon */
+        .external-icon {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+     <!-- Header -->
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🧭</span>
+                <span>CareerGuide</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.htm">Home</a></li>
+                <li><a href="about.htm" >About Us</a></li>
+                <li><a href="services.htm">Services</a></li>
+                <li><a href="career-explorer.htm">Career Explorer</a></li>
+                <li><a href="assessment.htm">Assessment</a></li>
+                <li><a href="resources.htm" class="active">Resources</a></li>
+                
+                <li><a href="testimonials.htm">Success Stories</a></li>
+                <li><a href="faqs.htm">FAQs</a></li>
+                <li><a href="contact.htm">Contact</a></li>
+            </ul>
+        </header>
+
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Career Resources</h1>
+            <p>Access trusted career guidance tools, expert articles, and professional development resources to advance your career journey</p>
+        </div>
+    </section>
+
+    <!-- Career Assessment Tools -->
+    <section class="section">
+        <div class="container">
+            <h2>🎯 Career Assessment Tools</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>O*NET Interest Profiler</h3>
+                    <p>Free career assessment tool by the U.S. Department of Labor to discover careers that match your interests</p>
+                    <a href="https://www.mynextmove.org/explore/ip" target="_blank" class="resource-link">
+                        Take Assessment <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>16Personalities Career Test</h3>
+                    <p>Free personality test that provides career insights based on your personality type</p>
+                    <a href="https://www.16personalities.com/" target="_blank" class="resource-link">
+                        Start Test <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Career One Stop</h3>
+                    <p>Comprehensive career exploration and planning resources sponsored by the U.S. Department of Labor</p>
+                    <a href="https://www.careeronestop.org/" target="_blank" class="resource-link">
+                        Explore Careers <span class="external-icon">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expert Articles -->
+    <section class="section section-bg">
+        <div class="container">
+            <h2>📚 Expert Career Articles</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>How to Choose a Career Path</h3>
+                    <p>Harvard Business Review's comprehensive guide on figuring out what you really want to do with your career</p>
+                    <a href="https://hbr.org/2018/12/how-to-figure-out-what-you-really-want-to-do-with-your-career" target="_blank" class="resource-link">
+                        Read Article <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Career Change Guide</h3>
+                    <p>Step-by-step guide from Indeed on how to successfully change careers at any stage of life</p>
+                    <a href="https://www.indeed.com/career-advice/finding-a-job/how-to-change-careers" target="_blank" class="resource-link">
+                        Read Guide <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Resume Writing Tips</h3>
+                    <p>Expert advice from Monster on creating effective resumes that get noticed by employers</p>
+                    <a href="https://www.monster.com/career-advice/article/how-to-write-a-resume" target="_blank" class="resource-link">
+                        Learn More <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Interview Preparation Guide</h3>
+                    <p>Complete guide from Glassdoor on common interview questions and how to prepare for job interviews</p>
+                    <a href="https://www.glassdoor.com/blog/common-interview-questions/" target="_blank" class="resource-link">
+                        Prepare Now <span class="external-icon">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Tools -->
+    <section class="section">
+        <div class="container">
+            <h2>🛠️ Practical Career Tools</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>Canva Resume Builder</h3>
+                    <p>Create professional resumes with free templates and design tools</p>
+                    <a href="https://www.canva.com/resumes/" target="_blank" class="resource-link">
+                        Build Resume <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Salary Research Tool</h3>
+                    <p>Research salary information by role, location, and experience level on Salary.com</p>
+                    <a href="https://www.salary.com/" target="_blank" class="resource-link">
+                        Check Salaries <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>LinkedIn Learning</h3>
+                    <p>Professional development courses and skill building from industry experts</p>
+                    <a href="https://www.linkedin.com/learning/" target="_blank" class="resource-link">
+                        Start Learning <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Indeed Career Guide</h3>
+                    <p>Comprehensive career advice and job search tips from Indeed's career experts</p>
+                    <a href="https://www.indeed.com/career-advice" target="_blank" class="resource-link">
+                        Get Advice <span class="external-icon">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indian Government Resources -->
+    <section class="section section-bg">
+        <div class="container">
+            <h2>🇮🇳 Government Career Resources</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>National Career Service (NCS)</h3>
+                    <p>Government of India's official portal for career guidance and job opportunities</p>
+                    <a href="https://www.ncs.gov.in/" target="_blank" class="resource-link">
+                        Visit Portal <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Skill India</h3>
+                    <p>Government initiative for skill development programs and certification courses</p>
+                    <a href="https://www.skillindia.gov.in/" target="_blank" class="resource-link">
+                        Explore Skills <span class="external-icon">↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>SWAYAM - Online Learning</h3>
+                    <p>Free online courses from Indian universities and government institutions</p>
+                    <a href="https://www.swayam.gov.in/" target="_blank" class="resource-link">
+                        Browse Courses <span class="external-icon">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="section">
+        <div class="container">
+            <h2>🔗 Popular Career Websites</h2>
+            <div class="quick-links">
+                <div class="quick-link-card">
+                    <h4>Job Search</h4>
+                    <p><a href="https://www.naukri.com/" target="_blank">Naukri.com ↗</a></p>
+                    <p><a href="https://www.linkedin.com/jobs/" target="_blank">LinkedIn Jobs ↗</a></p>
+                    <p><a href="https://www.indeed.co.in/" target="_blank">Indeed India ↗</a></p>
+                </div>
+
+                <div class="quick-link-card">
+                    <h4>Skill Development</h4>
+                    <p><a href="https://www.coursera.org/" target="_blank">Coursera ↗</a></p>
+                    <p><a href="https://www.udemy.com/" target="_blank">Udemy ↗</a></p>
+                    <p><a href="https://www.edx.org/" target="_blank">edX ↗</a></p>
+                </div>
+
+                <div class="quick-link-card">
+                    <h4>Company Research</h4>
+                    <p><a href="https://www.glassdoor.co.in/" target="_blank">Glassdoor ↗</a></p>
+                    <p><a href="https://www.ambitionbox.com/" target="_blank">AmbitionBox ↗</a></p>
+                    <p><a href="https://www.payscale.com/" target="_blank">PayScale ↗</a></p>
+                </div>
+
+                <div class="quick-link-card">
+                    <h4>Professional Growth</h4>
+                    <p><a href="https://www.toastmasters.org/" target="_blank">Toastmasters ↗</a></p>
+                    <p><a href="https://www.pmi.org/" target="_blank">Project Management ↗</a></p>
+                    <p><a href="https://www.meetup.com/" target="_blank">Professional Meetups ↗</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+        <div class="container text-center">
+            <h2 style="color: white;">Need Personalized Career Guidance?</h2>
+            <p style="margin-bottom: 2rem;">While these resources are helpful, personalized counseling can provide tailored advice for your specific situation and goals.</p>
+            
+            <a href="assessment.htm" class="btn btn-outline" style="border-color: white; color: white;">Take Career Assessment</a>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>CareerGuide</h4>
+                    <p>Empowering futures through personalized career guidance and professional development.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📧 info@careerguide.com</p>
+                        <p>📞 +91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.htm">About Us</a></li>
+                        <li><a href="services.htm">Services</a></li>
+                        <li><a href="resources.htm">Resources</a></li>
+                        <li><a href="book.htm">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Our Services</h4>
+                    <ul style="list-style: none;">
+                        <li>Career Counseling</li>
+                        <li>Resume Building</li>
+                        <li>Interview Preparation</li>
+                        <li>Skill Assessment</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Cities We Serve</h4>
+                    <ul style="list-style: none;">
+                        <li>Surat</li>
+                        <li>Vadodara</li>
+                        <li>Ahmedabad</li>
+                        <li>Gandhinagar</li>
+                        <li>Rajkot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareerGuide. All rights reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+   
+</body>
+</html>

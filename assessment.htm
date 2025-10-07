@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assessment Test - CareerGuide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #00b894;
+            --light-bg: #f1f1f1;
+            --white: #ffffff;
+            --gray-600: #666;
+            --gray-800: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #00a085;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        /* Header Styles (same as index.html) */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-nav-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-primary:hover {
+            background-color: #00a085;
+        }
+
+        .btn-nav-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-secondary:hover {
+            background-color: rgba(0, 184, 148, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        
+
+
+
+       
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-bg {
+            background-color: var(--light-bg);
+        }
+
+        .section-secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Assessment Specific Styles */
+        .assessment-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), #00d4aa);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .question-number {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .option:hover {
+            border-color: var(--secondary-color);
+            background-color: rgba(0, 184, 148, 0.05);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 1rem;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--secondary-color);
+        }
+
+        .option-text {
+            flex: 1;
+            font-weight: 400;
+        }
+
+        .option-emoji {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Assessment Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-description {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .career-category {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .category-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-description {
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+
+        .career-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .career-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-navigation {
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-prev {
+            background: #e0e0e0;
+            color: var(--gray-600);
+        }
+
+        .btn-prev:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-next {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-next:hover {
+            background: #00a085;
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: #34495e;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .grid-3,
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .action-buttons {
+                justify-content: center;
+            }
+
+            .assessment-container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- Header -->
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🧭</span>
+                <span>CareerGuide</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.htm">Home</a></li>
+                <li><a href="about.htm" >About Us</a></li>
+                <li><a href="services.htm" >Services</a></li>
+                <li><a href="career-explorer.htm">Career Explorer</a></li>
+                <li><a href="assessment.htm" class="active">Assessment</a></li>
+                <li><a href="resources.htm">Resources</a></li>
+               
+                <li><a href="testimonials.htm">Success Stories</a></li>
+                <li><a href="faqs.htm">FAQs</a></li>
+                <li><a href="contact.htm">Contact</a></li>
+            </ul>
+        </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1>Career Personality Assessment</h1>
+            <p>Discover your ideal career path through our comprehensive personality and interest-based assessment</p>
+        </div>
+    </section>
+
+    <!-- Assessment Info -->
+    <section class="section">
+        <div class="container">
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon">🎯</div>
+                    <h4 class="info-title">Scientifically Based</h4>
+                    <p class="info-description">Based on proven career development theories and personality frameworks</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⏱️</div>
+                    <h4 class="info-title">Quick & Easy</h4>
+                    <p class="info-description">Takes only 10-15 minutes to complete with instant personalized results</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📊</div>
+                    <h4 class="info-title">Detailed Analysis</h4>
+                    <p class="info-description">Get comprehensive career recommendations based on your unique profile</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Section -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="assessment-container">
+                <!-- Progress Section -->
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 10%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Question 1 of 10</span>
+                        <span>10% Complete</span>
+                    </div>
+                </div>
+
+                <!-- Question 1 -->
+                <div class="question-card">
+                    <div class="question-number">Question 1</div>
+                    <div class="question-text">What type of work environment energizes you the most?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q1" value="collaborative">
+                            <span class="option-emoji">👥</span>
+                            <span class="option-text">Collaborative team environment with frequent interaction</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="independent">
+                            <span class="option-emoji">🎯</span>
+                            <span class="option-text">Independent work with minimal supervision</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="creative">
+                            <span class="option-emoji">🎨</span>
+                            <span class="option-text">Creative and flexible workspace</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="structured">
+                            <span class="option-emoji">📋</span>
+                            <span class="option-text">Structured and organized office environment</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-card">
+                    <div class="question-number">Question 2</div>
+                    <div class="question-text">Which activity would you most enjoy during your workday?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q2" value="analyzing">
+                            <span class="option-emoji">📊</span>
+                            <span class="option-text">Analyzing data and solving complex problems</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="helping">
+                            <span class="option-emoji">🤝</span>
+                            <span class="option-text">Helping people and making a positive impact</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="creating">
+                            <span class="option-emoji">💡</span>
+                            <span class="option-text">Creating something new and innovative</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="organizing">
+                            <span class="option-emoji">📅</span>
+                            <span class="option-text">Organizing projects and managing workflows</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-card">
+                    <div class="question-number">Question 3</div>
+                    <div class="question-text">What motivates you most in your career?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q3" value="financial">
+                            <span class="option-emoji">💰</span>
+                            <span class="option-text">Financial stability and growth opportunities</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="purpose">
+                            <span class="option-emoji">🌟</span>
+                            <span class="option-text">Making a meaningful difference in the world</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="recognition">
+                            <span class="option-emoji">🏆</span>
+                            <span class="option-text">Recognition and professional achievement</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="balance">
+                            <span class="option-emoji">⚖️</span>
+                            <span class="option-text">Work-life balance and flexibility</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-card">
+                    <div class="question-number">Question 4</div>
+                    <div class="question-text">How do you prefer to communicate ideas?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q4" value="presentations">
+                            <span class="option-emoji">🎤</span>
+                            <span class="option-text">Through presentations and public speaking</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="writing">
+                            <span class="option-emoji">✍️</span>
+                            <span class="option-text">Through detailed written reports and documents</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="visual">
+                            <span class="option-emoji">🎨</span>
+                            <span class="option-text">Through visual designs and creative media</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="discussion">
+                            <span class="option-emoji">💭</span>
+                            <span class="option-text">Through one-on-one discussions and meetings</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-card">
+                    <div class="question-number">Question 5</div>
+                    <div class="question-text">Which work pace suits you best?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q5" value="fast">
+                            <span class="option-emoji">⚡</span>
+                            <span class="option-text">Fast-paced with multiple deadlines and quick decisions</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="steady">
+                            <span class="option-emoji">🔄</span>
+                            <span class="option-text">Steady rhythm with predictable workflows</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="varied">
+                            <span class="option-emoji">🎲</span>
+                            <span class="option-text">Varied pace with different challenges each day</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="thoughtful">
+                            <span class="option-emoji">🤔</span>
+                            <span class="option-text">Thoughtful pace allowing for deep analysis</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-card">
+                    <div class="question-number">Question 6</div>
+                    <div class="question-text">What type of challenges excite you most?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q6" value="technical">
+                            <span class="option-emoji">🔧</span>
+                            <span class="option-text">Technical problems requiring specialized knowledge</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="interpersonal">
+                            <span class="option-emoji">👫</span>
+                            <span class="option-text">Interpersonal challenges and relationship building</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="strategic">
+                            <span class="option-emoji">♟️</span>
+                            <span class="option-text">Strategic planning and long-term thinking</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="creative">
+                            <span class="option-emoji">🌈</span>
+                            <span class="option-text">Creative challenges requiring innovative solutions</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-card">
+                    <div class="question-number">Question 7</div>
+                    <div class="question-text">How do you prefer to learn new skills?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q7" value="hands-on">
+                            <span class="option-emoji">👐</span>
+                            <span class="option-text">Hands-on practice and experimentation</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="structured">
+                            <span class="option-emoji">📚</span>
+                            <span class="option-text">Structured courses and formal training</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="mentoring">
+                            <span class="option-emoji">👨‍🏫</span>
+                            <span class="option-text">Mentoring and guidance from experienced professionals</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="research">
+                            <span class="option-emoji">🔍</span>
+                            <span class="option-text">Independent research and self-directed learning</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-card">
+                    <div class="question-number">Question 8</div>
+                    <div class="question-text">What role do you naturally take in group projects?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q8" value="leader">
+                            <span class="option-emoji">👑</span>
+                            <span class="option-text">The leader who guides and makes decisions</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="innovator">
+                            <span class="option-emoji">💡</span>
+                            <span class="option-text">The innovator who brings creative ideas</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="supporter">
+                            <span class="option-emoji">🤝</span>
+                            <span class="option-text">The supporter who helps others succeed</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="specialist">
+                            <span class="option-emoji">🎯</span>
+                            <span class="option-text">The specialist who focuses on expertise</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-card">
+                    <div class="question-number">Question 9</div>
+                    <div class="question-text">Which work outcome gives you the most satisfaction?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q9" value="problem-solving">
+                            <span class="option-emoji">🧩</span>
+                            <span class="option-text">Solving complex problems and finding solutions</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="helping-others">
+                            <span class="option-emoji">❤️</span>
+                            <span class="option-text">Helping others achieve their goals</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="creating">
+                            <span class="option-emoji">🎨</span>
+                            <span class="option-text">Creating something beautiful or innovative</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="achieving">
+                            <span class="option-emoji">🏅</span>
+                            <span class="option-text">Achieving targets and measurable results</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-card">
+                    <div class="question-number">Question 10</div>
+                    <div class="question-text">What type of career growth appeals to you most?</div>
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="q10" value="leadership">
+                            <span class="option-emoji">📈</span>
+                            <span class="option-text">Moving into leadership and management roles</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="expertise">
+                            <span class="option-emoji">🎓</span>
+                            <span class="option-text">Becoming a recognized expert in your field</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="entrepreneurship">
+                            <span class="option-emoji">🚀</span>
+                            <span class="option-text">Starting your own business or venture</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="variety">
+                            <span class="option-emoji">🌟</span>
+                            <span class="option-text">Exploring different roles and industries</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button class="btn-submit" onclick="showResults()">Get My Career Recommendations</button>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="results">
+                    <h2 class="text-center" style="color: var(--primary-color); margin-bottom: 2rem;">Your Career Assessment Results</h2>
+                    
+                    <div class="career-category">
+                        <h3 class="category-title">🎯 Your Primary Career Type: The Analytical Problem Solver</h3>
+                        <p class="category-description">
+                            Based on your responses, you have a natural inclination towards analytical thinking, problem-solving, and systematic approaches to work. You thrive in environments that challenge your intellect and allow you to dive deep into complex issues.
+                        </p>
+                        <div class="career-suggestions">
+                            <span class="career-tag">Data Scientist</span>
+                            <span class="career-tag">Software Engineer</span>
+                            <span class="career-tag">Research Analyst</span>
+                            <span class="career-tag">Management Consultant</span>
+                            <span class="career-tag">Financial Analyst</span>
+                        </div>
+                    </div>
+
+                    <div class="career-category">
+                        <h3 class="category-title">💼 Secondary Strengths: Leadership & Strategy</h3>
+                        <p class="category-description">
+                            You also show strong potential for leadership roles and strategic thinking. Consider careers that combine analytical skills with management responsibilities.
+                        </p>
+                        <div class="career-suggestions">
+                            <span class="career-tag">Project Manager</span>
+                            <span class="career-tag">Business Analyst</span>
+                            <span class="career-tag">Operations Manager</span>
+                            <span class="career-tag">Strategy Consultant</span>
+                        </div>
+                    </div>
+
+                    <div class="career-category">
+                        <h3 class="category-title">🎓 Recommended Next Steps</h3>
+                        <p class="category-description">
+                            To further explore these career paths, we recommend taking our detailed career counseling session where we can dive deeper into your specific interests and create a personalized career roadmap.
+                        </p>
+                        <div style="margin-top: 1.5rem;">
+                            <a href="book.htm" class="btn btn-primary" style="margin-right: 1rem;">Book Career Counseling</a>
+                            <a href="services.htm" class="btn btn-secondary">Explore Our Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section section-secondary">
+        <div class="container text-center">
+            <h2>Want a More Detailed Analysis?</h2>
+            <p>Book a one-on-one session with our expert career counselors for personalized guidance based on your assessment results</p>
+            <div style="margin-top: 2rem;">
+                <a href="book.htm" class="btn" style="background: white; color: #00b894; margin-right: 1rem; font-weight: 600;">Book Personal Session</a>
+                <a href="contact.htm" class="btn" style="border: 2px solid white; background: transparent; color: white;">Contact Our Experts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>CareerGuide</h4>
+                    <p>Empowering futures through personalized career guidance and professional development.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📧 info@careerguide.com</p>
+                        <p>📞 +91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.htm">About Us</a></li>
+                        <li><a href="services.htm">Services</a></li>
+                        <li><a href="resources.htm">Resources</a></li>
+                        <li><a href="book.htm">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Our Services</h4>
+                    <ul style="list-style: none;">
+                        <li>Career Assessment</li>
+                        <li>Personal Counseling</li>
+                        <li>Resume Building</li>
+                        <li>Interview Preparation</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Cities We Serve</h4>
+                    <ul style="list-style: none;">
+                        <li>Surat</li>
+                        <li>Vadodara</li>
+                        <li>Ahmedabad</li>
+                        <li>Gandhinagar</li>
+                        <li>Rajkot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareerGuide. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showResults() {
+            // Simple function to show results - in a real implementation, 
+            // you would process the form data and generate personalized results
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

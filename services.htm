@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - CareerGuide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #00b894;
+            --light-bg: #f1f1f1;
+            --white: #ffffff;
+            --gray-600: #666;
+            --gray-800: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #00a085;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.8rem;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+         /* Header Styles (same as index.html) */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-nav-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-primary:hover {
+            background-color: #00a085;
+        }
+
+        .btn-nav-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .btn-nav-secondary:hover {
+            background-color: rgba(0, 184, 148, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+
+
+      
+        /* Hero Sections */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .service-info {
+            flex: 1;
+        }
+
+        .service-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-subtitle {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .service-description {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-availability {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .availability-badge {
+            background: #e8f5e8;
+            color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Counselor Modal Styles */
+        .counselor-details {
+            display: none;
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+        }
+
+        .counselor-details.show {
+            display: block;
+        }
+
+        .counselor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .counselor-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .counselor-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .counselor-avatar {
+            font-size: 2rem;
+            background: var(--light-bg);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .counselor-info h5 {
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .counselor-city {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .counselor-details-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .counselor-details-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .counselor-details-list li strong {
+            color: var(--primary-color);
+            min-width: 80px;
+        }
+
+        .timing-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-bg {
+            background-color: var(--light-bg);
+        }
+
+        .section-secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .service-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .service-availability {
+                justify-content: center;
+            }
+
+            .service-actions {
+                justify-content: center;
+            }
+
+            .counselor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Toggle functionality for counselor details */
+        .toggle-btn {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        input[type="checkbox"]:checked + .counselor-details {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🧭</span>
+                <span>CareerGuide</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.htm">Home</a></li>
+                <li><a href="about.htm" >About Us</a></li>
+                <li><a href="services.htm" class="active">Services</a></li>
+                <li><a href="career-explorer.htm">Career Explorer</a></li>
+                <li><a href="assessment.htm">Assessment</a></li>
+                <li><a href="resources.htm">Resources</a></li>
+                
+                <li><a href="testimonials.htm">Success Stories</a></li>
+                <li><a href="faqs.htm">FAQs</a></li>
+                <li><a href="contact.htm">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+
+   
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1>Our Comprehensive Services</h1>
+            <p>Expert career guidance services designed to empower your professional journey across all stages of life</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="text-center">
+                <h2>Discover Your Path with Our Expert Services</h2>
+                <p>From career discovery to professional development, we offer personalized services tailored to your unique needs</p>
+            </div>
+            
+            <!-- Service 1: Career Assessment -->
+            <div class="card service-card" style="margin-bottom: 2rem;">
+                <div class="service-header">
+                    <div class="service-icon">🧠</div>
+                    <div class="service-info">
+                        <h3 class="service-title">Personalized Career Assessment</h3>
+                        <p class="service-subtitle">"Find the career that fits your personality and strengths."</p>
+                        <p class="service-description">Tailored aptitude, personality, and interest-based tests to help users discover ideal career paths. Our comprehensive assessment analyzes your unique traits, interests, and abilities to recommend careers that align with your natural strengths.</p>
+                        
+                        <div class="service-availability">
+                            <div class="availability-badge">💻 Online Chat Available</div>
+                            <div class="availability-badge">🏢 In-Person Sessions</div>
+                        </div>
+                        
+                        <div class="service-actions">
+                            <label for="counselors-1" class="btn btn-secondary btn-small toggle-btn">View Our Counselors</label>
+                            <a href="book.htm" class="btn btn-primary btn-small">Book Session</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="checkbox" id="counselors-1">
+                <div class="counselor-details">
+                    <h4>Meet Our Career Assessment Specialists</h4>
+                    <div class="counselor-grid">
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍💼</div>
+                                <div class="counselor-info">
+                                    <h5>Dr. Priya Sharma</h5>
+                                    <div class="counselor-city">Surat</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> Ph.D in Psychology, Certified Career Counselor</li>
+                                <li><strong>Experience:</strong> 12+ years in career assessment</li>
+                                <li><strong>Address:</strong> 301, Business Hub, Ring Road, Surat</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Personality & Aptitude Testing</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👨‍💻</div>
+                                <div class="counselor-info">
+                                    <h5>Rohit Patel</h5>
+                                    <div class="counselor-city">Ahmedabad</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.Sc Psychology, Career Assessment Expert</li>
+                                <li><strong>Experience:</strong> 8+ years in psychological testing</li>
+                                <li><strong>Address:</strong> 205, Tech Tower, SG Highway, Ahmedabad</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> Interest Mapping & Career Matching</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍⚕️</div>
+                                <div class="counselor-info">
+                                    <h5>Dr. Meera Joshi</h5>
+                                    <div class="counselor-city">Vadodara</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> Ph.D Clinical Psychology, Assessment Specialist</li>
+                                <li><strong>Experience:</strong> 15+ years in psychological assessment</li>
+                                <li><strong>Address:</strong> Floor 2, Professional Complex, RC Dutt Road, Vadodara</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Tue-Sat: 9:30AM-5:30PM</span></li>
+                                <li><strong>Speciality:</strong> Comprehensive Career Profiling</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👨‍🏫</div>
+                                <div class="counselor-info">
+                                    <h5>Arjun Shah</h5>
+                                    <div class="counselor-city">Gandhinagar</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.Ed Career Guidance, Assessment Certified</li>
+                                <li><strong>Experience:</strong> 10+ years in career assessment</li>
+                                <li><strong>Address:</strong> 401, Capital Square, Sector 11, Gandhinagar</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Aptitude Testing & Analysis</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍🎓</div>
+                                <div class="counselor-info">
+                                    <h5>Kavita Desai</h5>
+                                    <div class="counselor-city">Rajkot</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.Sc Applied Psychology, Career Assessment Expert</li>
+                                <li><strong>Experience:</strong> 9+ years in personality assessment</li>
+                                <li><strong>Address:</strong> Ground Floor, Education Hub, University Road, Rajkot</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Interest & Values Assessment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: One-on-One Counseling -->
+            <div class="card service-card" style="margin-bottom: 2rem;">
+                <div class="service-header">
+                    <div class="service-icon">🤝</div>
+                    <div class="service-info">
+                        <h3 class="service-title">One-on-One Career Counseling Sessions</h3>
+                        <p class="service-subtitle">"Talk to experts who truly understand your journey."</p>
+                        <p class="service-description">Book personalized sessions with certified counselors for academic and career planning. Get individualized attention and customized advice based on your unique situation, goals, and challenges.</p>
+                        
+                        <div class="service-availability">
+                            <div class="availability-badge">💻 Video Counseling</div>
+                            <div class="availability-badge">🏢 Face-to-Face Sessions</div>
+                        </div>
+                        
+                        <div class="service-actions">
+                            <label for="counselors-2" class="btn btn-secondary btn-small toggle-btn">View Our Counselors</label>
+                            <a href="book.htm" class="btn btn-primary btn-small">Book Session</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="checkbox" id="counselors-2">
+                <div class="counselor-details">
+                    <h4>Meet Our Personal Career Counselors</h4>
+                    <div class="counselor-grid">
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👨‍💼</div>
+                                <div class="counselor-info">
+                                    <h5>Dr. Vikram Mehta</h5>
+                                    <div class="counselor-city">Surat</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> Ph.D Career Development, Certified Life Coach</li>
+                                <li><strong>Experience:</strong> 18+ years in personal counseling</li>
+                                <li><strong>Address:</strong> 502, Platinum Plaza, Udhna Gam, Surat</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 8AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> Career Transitions & Life Planning</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍💼</div>
+                                <div class="counselor-info">
+                                    <h5>Anjali Trivedi</h5>
+                                    <div class="counselor-city">Ahmedabad</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.A Counseling Psychology, Career Specialist</li>
+                                <li><strong>Experience:</strong> 11+ years in individual counseling</li>
+                                <li><strong>Address:</strong> 308, Shukan Mall, Science City Road, Ahmedabad</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Tue-Sat: 9AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Academic & Career Planning</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👨‍🎓</div>
+                                <div class="counselor-info">
+                                    <h5>Dr. Kiran Modi</h5>
+                                    <div class="counselor-city">Vadodara</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> Ph.D Educational Psychology, Career Counselor</li>
+                                <li><strong>Experience:</strong> 14+ years in personal guidance</li>
+                                <li><strong>Address:</strong> 201, Nexus Point, Alkapuri, Vadodara</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> Student Career Counseling</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍🏫</div>
+                                <div class="counselor-info">
+                                    <h5>Neha Patel</h5>
+                                    <div class="counselor-city">Gandhinagar</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.Ed Career Guidance, NLP Practitioner</li>
+                                <li><strong>Experience:</strong> 9+ years in one-on-one counseling</li>
+                                <li><strong>Address:</strong> 305, Elegance Tower, Sector 7, Gandhinagar</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9:30AM-6:30PM</span></li>
+                                <li><strong>Speciality:</strong> Personalized Career Strategy</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👨‍💻</div>
+                                <div class="counselor-info">
+                                    <h5>Dhruv Jani</h5>
+                                    <div class="counselor-city">Rajkot</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA HR, Certified Career Coach</li>
+                                <li><strong>Experience:</strong> 12+ years in career counseling</li>
+                                <li><strong>Address:</strong> 402, Crystal Mall, 150 Ft Ring Road, Rajkot</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 11AM-8PM</span></li>
+                                <li><strong>Speciality:</strong> Professional Development Planning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3: Stream Selection -->
+            <div class="card service-card" style="margin-bottom: 2rem;">
+                <div class="service-header">
+                    <div class="service-icon">📚</div>
+                    <div class="service-info">
+                        <h3 class="service-title">Stream & Subject Selection Support (Class 8–12)</h3>
+                        <p class="service-subtitle">"Choose the right path at the right time."</p>
+                        <p class="service-description">Help students make informed choices between Science, Commerce, Humanities, etc., based on their future goals. Expert guidance on subject combinations that align with career aspirations and academic strengths.</p>
+                        
+                        <div class="service-availability">
+                            <div class="availability-badge">💻 Online Guidance</div>
+                            <div class="availability-badge">🏫 School Visit Sessions</div>
+                        </div>
+                        
+                        <div class="service-actions">
+                            <label for="counselors-3" class="btn btn-secondary btn-small toggle-btn">View Our Counselors</label>
+                            <a href="book.htm" class="btn btn-primary btn-small">Book Session</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="checkbox" id="counselors-3">
+                <div class="counselor-details">
+                    <h4>Meet Our Educational Stream Specialists</h4>
+                    <div class="counselor-grid">
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍🏫</div>
+                                <div class="counselor-info">
+                                    <h5>Prof. Sunita Shah</h5>
+                                    <div class="counselor-city">Surat</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.Ed Mathematics, Educational Counselor</li>
+                                <li><strong>Experience:</strong> 20+ years in educational guidance</li>
+                                <li><strong>Address:</strong> 103, Knowledge Center, Athwa Lines, Surat</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10AM-5PM</span></li>
+                                <li><strong>Speciality:</strong> Science & Math Stream Selection</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👨‍🎓</div>
+                                <div class="counselor-info">
+                                    <h5>Dr. Ashish Pandya</h5>
+                                    <div class="counselor-city">Ahmedabad</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> Ph.D Commerce, Educational Advisor</li>
+                                <li><strong>Experience:</strong> 16+ years in stream guidance</li>
+                                <li><strong>Address:</strong> 501, Education Square, CG Road, Ahmedabad</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Commerce & Business Streams</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍📚</div>
+                                <div class="counselor-info">
+                                    <h5>Dr. Rashmi Desai</h5>
+                                    <div class="counselor-city">Vadodara</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> Ph.D English Literature, Academic Counselor</li>
+                                <li><strong>Experience:</strong> 13+ years in humanities guidance</li>
+                                <li><strong>Address:</strong> 304, Literary Heights, Sayajigunj, Vadodara</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Tue-Sat: 11AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Arts & Humanities Streams</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👨‍🔬</div>
+                                <div class="counselor-info">
+                                    <h5>Prof. Jayesh Vaghela</h5>
+                                    <div class="counselor-city">Gandhinagar</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.Sc Physics, B.Ed, Educational Consultant</li>
+                                <li><strong>Experience:</strong> 18+ years in science education</li>
+                                <li><strong>Address:</strong> 203, Academic Plaza, Sector 15, Gandhinagar</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 8:30AM-5:30PM</span></li>
+                                <li><strong>Speciality:</strong> PCM & PCB Stream Selection</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">👩‍💼</div>
+                                <div class="counselor-info">
+                                    <h5>Shruti Makwana</h5>
+                                    <div class="counselor-city">Rajkot</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> M.Com, B.Ed, Stream Selection Expert</li>
+                                <li><strong>Experience:</strong> 11+ years in academic counseling</li>
+                                <li><strong>Address:</strong> 105, Student Center, Kalawad Road, Rajkot</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10:30AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> All Streams Academic Planning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 4: Skill Development -->
+            <div class="card service-card" style="margin-bottom: 2rem;">
+                <div class="service-header">
+                    <div class="service-icon">🚀</div>
+                    <div class="service-info">
+                        <h3 class="service-title">Skill Development Workshops</h3>
+                        <p class="service-subtitle">"Grow the skills that employers look for."</p>
+                        <p class="service-description">Short-term workshops on communication, leadership, digital literacy, etc. Practical, hands-on training sessions designed to enhance your professional skills and make you more competitive in the job market.</p>
+                        
+                        <div class="service-availability">
+                            <div class="availability-badge">💻 Online Workshops</div>
+                            <div class="availability-badge">👥 Group Sessions</div>
+                        </div>
+                        
+                        <div class="service-actions">
+                            <label for="counselors-4" class="btn btn-secondary btn-small toggle-btn">View Our Trainers</label>
+                            <a href="book.htm" class="btn btn-primary btn-small">Book Session</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="checkbox" id="counselors-4">
+                <div class="counselor-details">
+                    <h4>Meet Our Skill Development Trainers</h4>
+                    <div class="counselor-grid">
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🎯</div>
+                                <div class="counselor-info">
+                                    <h5>Ravi Bhatt</h5>
+                                    <div class="counselor-city">Surat</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA HR, Certified Trainer (NSDC)</li>
+                                <li><strong>Experience:</strong> 15+ years in corporate training</li>
+                                <li><strong>Address:</strong> 601, Training Hub, VIP Road, Surat</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 9AM-8PM</span></li>
+                                <li><strong>Speciality:</strong> Communication & Leadership Skills</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">💻</div>
+                                <div class="counselor-info">
+                                    <h5>Pooja Agarwal</h5>
+                                    <div class="counselor-city">Ahmedabad</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MCA, Digital Marketing Certified</li>
+                                <li><strong>Experience:</strong> 8+ years in digital skills training</li>
+                                <li><strong>Address:</strong> 402, Tech Park, Satellite Road, Ahmedabad</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 10AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> Digital Literacy & Tech Skills</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🎭</div>
+                                <div class="counselor-info">
+                                    <h5>Manish Rao</h5>
+                                    <div class="counselor-city">Vadodara</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MA Psychology, Soft Skills Trainer</li>
+                                <li><strong>Experience:</strong> 12+ years in personality development</li>
+                                <li><strong>Address:</strong> 303, Skill Center, Gotri Road, Vadodara</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Tue-Sun: 9:30AM-6:30PM</span></li>
+                                <li><strong>Speciality:</strong> Personality Development & Soft Skills</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">📈</div>
+                                <div class="counselor-info">
+                                    <h5>Nisha Sharma</h5>
+                                    <div class="counselor-city">Gandhinagar</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA Finance, Business Skills Trainer</li>
+                                <li><strong>Experience:</strong> 10+ years in business skill training</li>
+                                <li><strong>Address:</strong> 506, Business Tower, Sector 21, Gandhinagar</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Business & Entrepreneurial Skills</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🎨</div>
+                                <div class="counselor-info">
+                                    <h5>Keval Jadav</h5>
+                                    <div class="counselor-city">Rajkot</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> B.Des, Creative Skills Specialist</li>
+                                <li><strong>Experience:</strong> 7+ years in creative training</li>
+                                <li><strong>Address:</strong> 204, Creative Hub, Yagnik Road, Rajkot</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 11AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> Creative & Design Skills</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+                                
+
+                        
+            
+
+
+                                
+
+            <!-- Service 5: Overseas Education -->
+            <div class="card service-card" style="margin-bottom: 2rem;">
+                <div class="service-header">
+                    <div class="service-icon">✈️</div>
+                    <div class="service-info">
+                        <h3 class="service-title">Overseas Education Counseling</h3>
+                        <p class="service-subtitle">"Your global career starts here."</p>
+                        <p class="service-description">Guidance for studying abroad – course selection, SOP writing, visa process, and university applications. Complete support for international education aspirations including scholarship guidance.</p>
+                        
+                        <div class="service-availability">
+                            <div class="availability-badge">💻 Virtual University Tours</div>
+                            <div class="availability-badge">📋 Application Support</div>
+                        </div>
+                        
+                        <div class="service-actions">
+                            <label for="counselors-7" class="btn btn-secondary btn-small toggle-btn">View Our Consultants</label>
+                            <a href="book.htm" class="btn btn-primary btn-small">Book Session</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="checkbox" id="counselors-7">
+                <div class="counselor-details">
+                    <h4>Meet Our Overseas Education Consultants</h4>
+                    <div class="counselor-grid">
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🇺🇸</div>
+                                <div class="counselor-info">
+                                    <h5>Riddhi Sharma</h5>
+                                    <div class="counselor-city">Surat</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA from University of Toronto</li>
+                                <li><strong>Experience:</strong> 10+ years in overseas education</li>
+                                <li><strong>Address:</strong> 404, Global Center, City Light, Surat</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 10AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> US & Canada University Applications</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🇬🇧</div>
+                                <div class="counselor-info">
+                                    <h5>Harsh Patel</h5>
+                                    <div class="counselor-city">Ahmedabad</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MS from University of Manchester</li>
+                                <li><strong>Experience:</strong> 8+ years in UK education consulting</li>
+                                <li><strong>Address:</strong> 505, International Plaza, Vastrapur, Ahmedabad</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 11AM-8PM</span></li>
+                                <li><strong>Speciality:</strong> UK & Europe University Guidance</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🇦🇺</div>
+                                <div class="counselor-info">
+                                    <h5>Diya Choksi</h5>
+                                    <div class="counselor-city">Vadodara</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> Masters from University of Sydney</li>
+                                <li><strong>Experience:</strong> 7+ years in Australia education</li>
+                                <li><strong>Address:</strong> 303, Study Abroad Hub, Race Course, Vadodara</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Tue-Sat: 10AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Australia & New Zealand Programs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🇩🇪</div>
+                                <div class="counselor-info">
+                                    <h5>Ravi Gandhi</h5>
+                                    <div class="counselor-city">Gandhinagar</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> PhD from Technical University of Munich</li>
+                                <li><strong>Experience:</strong> 9+ years in European education</li>
+                                <li><strong>Address:</strong> 206, Euro Education, Sector 12, Gandhinagar</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9AM-6PM</span></li>
+                                <li><strong>Speciality:</strong> Germany & Scandinavia Programs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🌏</div>
+                                <div class="counselor-info">
+                                    <h5>Mitali Bhavsar</h5>
+                                    <div class="counselor-city">Rajkot</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA International Business</li>
+                                <li><strong>Experience:</strong> 11+ years in global education</li>
+                                <li><strong>Address:</strong> 401, World Education, Moti Tanki, Rajkot</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10:30AM-7:30PM</span></li>
+                                <li><strong>Speciality:</strong> Scholarship & Financial Aid Guidance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+                            
+                            
+                           
+
+                                
+                           
+            <!-- Service 6: Internship & Job Placement -->
+            <div class="card service-card" style="margin-bottom: 2rem;">
+                <div class="service-header">
+                    <div class="service-icon">🤝</div>
+                    <div class="service-info">
+                        <h3 class="service-title">Internship & Job Placement Support</h3>
+                        <p class="service-subtitle">"Bridge the gap between learning and earning."</p>
+                        <p class="service-description">Assist students in finding internships and freshers in landing their first job through partner networks. Connect with leading companies and startups for internships and entry-level opportunities.</p>
+                        
+                        <div class="service-availability">
+                            <div class="availability-badge">💻 Virtual Job Fairs</div>
+                            <div class="availability-badge">🤝 Industry Connections</div>
+                        </div>
+                        
+                        <div class="service-actions">
+                            <label for="counselors-9" class="btn btn-secondary btn-small toggle-btn">View Our Placement Officers</label>
+                            <a href="book.htm" class="btn btn-primary btn-small">Book Session</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="checkbox" id="counselors-9">
+                <div class="counselor-details">
+                    <h4>Meet Our Placement & Internship Specialists</h4>
+                    <div class="counselor-grid">
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🏢</div>
+                                <div class="counselor-info">
+                                    <h5>Vishal Thakkar</h5>
+                                    <div class="counselor-city">Surat</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA HR, Placement Specialist</li>
+                                <li><strong>Experience:</strong> 13+ years in campus placements</li>
+                                <li><strong>Address:</strong> 608, Placement Hub, Pal Gam, Surat</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> Corporate Internship Programs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🚀</div>
+                                <div class="counselor-info">
+                                    <h5>Shweta Desai</h5>
+                                    <div class="counselor-city">Ahmedabad</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA Operations, Startup Connector</li>
+                                <li><strong>Experience:</strong> 7+ years in startup ecosystem</li>
+                                <li><strong>Address:</strong> 509, Startup Square, GIDC, Ahmedabad</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10:30AM-8PM</span></li>
+                                <li><strong>Speciality:</strong> Startup & Tech Internships</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🏭</div>
+                                <div class="counselor-info">
+                                    <h5>Deepak Raval</h5>
+                                    <div class="counselor-city">Vadodara</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> B.Tech Mechanical, Industry Relations</li>
+                                <li><strong>Experience:</strong> 16+ years in industrial placements</li>
+                                <li><strong>Address:</strong> 707, Industry Connect, GIDC, Vadodara</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 8:30AM-6:30PM</span></li>
+                                <li><strong>Speciality:</strong> Manufacturing & Engineering Jobs</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">💼</div>
+                                <div class="counselor-info">
+                                    <h5>Nidhi Patel</h5>
+                                    <div class="counselor-city">Gandhinagar</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA HR, Government Relations</li>
+                                <li><strong>Experience:</strong> 10+ years in govt. sector placements</li>
+                                <li><strong>Address:</strong> 406, Gov Connect, Sector 16, Gandhinagar</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Fri: 9:30AM-5:30PM</span></li>
+                                <li><strong>Speciality:</strong> Government & PSU Opportunities</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="counselor-card">
+                            <div class="counselor-header">
+                                <div class="counselor-avatar">🎯</div>
+                                <div class="counselor-info">
+                                    <h5>Chirag Gajjar</h5>
+                                    <div class="counselor-city">Rajkot</div>
+                                </div>
+                            </div>
+                            <ul class="counselor-details-list">
+                                <li><strong>Qualification:</strong> MBA Marketing, Fresher Specialist</li>
+                                <li><strong>Experience:</strong> 9+ years in fresher placements</li>
+                                <li><strong>Address:</strong> 505, Fresh Start, Ravi Park, Rajkot</li>
+                                <li><strong>Timing:</strong> <span class="timing-badge">Mon-Sat: 10AM-7PM</span></li>
+                                <li><strong>Speciality:</strong> Entry-Level Job Placements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section section-secondary">
+        <div class="container text-center">
+            <h2>Ready to Take the Next Step?</h2>
+            <p>Choose from our comprehensive range of services and connect with expert counselors who understand your unique journey</p>
+            <div style="margin-top: 2rem;">
+                <a href="book.htm" class="btn" style="background: white; color: #00b894; margin-right: 1rem; font-weight: 600;">Book Your Session Now</a>
+                <a href="contact.htm" class="btn" style="border: 2px solid white; background: transparent; color: white;">Get Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>CareerGuide</h4>
+                    <p>Empowering futures through personalized career guidance and professional development across Gujarat.</p>
+                    <div style="margin-top: 1rem;">
+                        <p>📧 info@careerguide.com</p>
+                        <p>📞 +91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.htm">About Us</a></li>
+                        <li><a href="services.htm">Services</a></li>
+                        <li><a href="resources.htm">Resources</a></li>
+                        <li><a href="book.htm">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Our Services</h4>
+                    <ul style="list-style: none;">
+                        <li>Career Assessment<br>
+                            <small>
+                                Dr. Priya Sharma (Surat), Rohit Patel (Ahmedabad),<br>
+                                Dr. Meera Joshi (Vadodara), Arjun Shah (Gandhinagar),<br>
+                                Kavita Desai (Rajkot)
+                            </small>
+                        </li>
+                        <li>Personal Counseling<br>
+                            <small>
+                                Dr. Vikram Mehta (Surat), Anjali Trivedi (Ahmedabad),<br>
+                                Dr. Kiran Modi (Vadodara), Neha Patel (Gandhinagar),<br>
+                                Dhruv Jani (Rajkot)
+                            </small>
+                        </li>
+                        <li>Stream Selection<br>
+                            <small>
+                                Prof. Sunita Shah (Surat), Dr. Ashish Pandya (Ahmedabad),<br>
+                                Dr. Rashmi Desai (Vadodara), Prof. Jayesh Vaghela (Gandhinagar),<br>
+                                Shruti Makwana (Rajkot)
+                            </small>
+                        </li>
+                        <li>Skill Development<br>
+                            <small>
+                                Ravi Bhatt (Surat), Pooja Agarwal (Ahmedabad),<br>
+                                Manish Rao (Vadodara), Nisha Sharma (Gandhinagar),<br>
+                                Keval Jadav (Rajkot)
+                            </small>
+                        </li>
+                        <li>Overseas Education<br>
+                            <small>
+                                Dr. Sneha Desai (Surat), Rahul Mehta (Ahmedabad),<br>
+                                Ankita Shah (Vadodara), Dr. Kunal Patel (Gandhinagar),<br>
+                                Megha Joshi (Rajkot)
+                            </small>
+                        </li>
+                        <li>Internship & Job Placement<br>
+                            <small>
+                                Vikas Soni (Surat), Dr. Rina Shah (Ahmedabad),<br>
+                                Siddharth Patel (Vadodara), Priyanka Mehta (Gandhinagar),<br>
+                                Harshil Desai (Rajkot)
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Cities We Serve</h4>
+                    <ul style="list-style: none;">
+                        <li>Surat</li>
+                        <li>Vadodara</li>
+                        <li>Ahmedabad</li>
+                        <li>Gandhinagar</li>
+                        <li>Rajkot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareerGuide. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
